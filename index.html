@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Demo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <section class="login-card" aria-labelledby="login-title">
+      <h1 id="login-title">Iniciar sesión</h1>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" autocomplete="username" required aria-describedby="emailError">
+          <span class="error" id="emailError" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" minlength="8" required aria-describedby="passwordError">
+          <span class="error" id="passwordError" aria-live="polite"></span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Entrar</button>
+        </div>
+      </form>
+      <p class="note">¿Olvidaste tu contraseña? <a href="#">Recuperar</a></p>
+    </section>
+  </main>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
