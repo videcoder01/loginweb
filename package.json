@@ -1,0 +1,24 @@
+{
+  "name": "loginweb",
+  "version": "1.0.0",
+  "description": "Pequeña aplicación web de ejemplo que contiene una página de inicio de sesión estática.",
+  "main": "js/app.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.23.0",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "keywords": [
+    "login",
+    "demo",
+    "web"
+  ],
+  "author": "videcoder01",
+  "license": "MIT"
+}

@@ -1,5 +1,7 @@
-document.addEventListener('DOMContentLoaded', function(){
+function initializeLoginForm() {
   const form = document.getElementById('loginForm');
+  if (!form) return;
+
   const email = document.getElementById('email');
   const password = document.getElementById('password');
   const emailError = document.getElementById('emailError');
@@ -17,13 +19,9 @@ document.addEventListener('DOMContentLoaded', function(){
     el.textContent = msg;
   }
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
+  function validateForm(emailVal, passVal) {
     clearErrors();
     let valid = true;
-
-    const emailVal = email.value.trim();
-    const passVal = password.value || '';
 
     if(!emailVal){
       showError(emailError,'El correo es requerido');
@@ -38,7 +36,15 @@ document.addEventListener('DOMContentLoaded', function(){
       valid = false;
     }
 
-    if(!valid) return;
+    return valid;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const emailVal = email.value.trim();
+    const passVal = password.value || '';
+
+    if(!validateForm(emailVal, passVal)) return;
 
     // Buenas prácticas: no enviar credenciales reales aquí sin TLS y backend.
     submitBtn.disabled = true;
@@ -59,4 +65,18 @@ document.addEventListener('DOMContentLoaded', function(){
       if(input === password) passwordError.textContent = '';
     });
   });
-});
+}
+
+// Inicializar cuando el DOM esté listo
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeLoginForm);
+  } else {
+    initializeLoginForm();
+  }
+}
+
+// Exportar para testing (si está disponible)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { initializeLoginForm };
+}
